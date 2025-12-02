@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💪 GYM TRACKER - Pro Edition</title>
+    <meta name="theme-color" content="#2d3561">
+    <meta name="description" content="Professional gym tracking app with retro aesthetics">
+    
+    <!-- Google Fonts - Better Readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>💪 GYM TRACKER</h1>
+            <div class="header-actions">
+                <button id="theme-toggle-btn" class="theme-toggle-btn" title="Cambiar tema">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="achievements-btn" class="header-btn" title="Logros">
+                    🏆
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-section="sessions">SESIONES</button>
+            <button class="nav-btn" data-section="create">CREAR</button>
+            <button class="nav-btn" data-section="progress">STATS</button>
+            <button class="nav-btn" data-section="calendar">CALENDARIO</button>
+            <button class="nav-btn" data-section="timer">TIMER</button>
+        </nav>
+
+        <!-- Sessions Section -->
+        <section id="sessions" class="section active">
+            <div class="section-header">
+                <h2>🎮 SESIONES PREDEFINIDAS</h2>
+            </div>
+            
+            <div class="session-list">
+                <div class="session-card" data-session="upper">
+                    <div class="session-icon">💪</div>
+                    <div class="session-info">
+                        <h3>UPPER (Torso)</h3>
+                        <p>6 ejercicios • 90s/60s descanso</p>
+                    </div>
+                </div>
+                <div class="session-card" data-session="lower">
+                    <div class="session-icon">🦵</div>
+                    <div class="session-info">
+                        <h3>LOWER (Pierna)</h3>
+                        <p>6 ejercicios • 90s/60s descanso</p>
+                    </div>
+                </div>
+                <div class="session-card" data-session="push">
+                    <div class="session-icon">👊</div>
+                    <div class="session-info">
+                        <h3>PUSH (Empuje)</h3>
+                        <p>5 ejercicios • 90s/60s descanso</p>
+                    </div>
+                </div>
+                <div class="session-card" data-session="pull">
+                    <div class="session-icon">🎯</div>
+                    <div class="session-info">
+                        <h3>PULL (Tirón)</h3>
+                        <p>5 ejercicios • 90s/60s descanso</p>
+                    </div>
+                </div>
+                <div class="session-card" data-session="full">
+                    <div class="session-icon">⚡</div>
+                    <div class="session-info">
+                        <h3>FULL BODY</h3>
+                        <p>6 ejercicios • 90s/60s descanso</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>⭐ MIS SESIONES</h2>
+            </div>
+            <div id="custom-sessions-list" class="session-list">
+                <p class="empty-state">No hay sesiones personalizadas</p>
+            </div>
+        </section>
+
+        <!-- Create Section -->
+        <section id="create" class="section">
+            <div class="section-header">
+                <h2>✨ CREAR NUEVA SESIÓN</h2>
+            </div>
+            
+            <div class="form-group">
+                <label>📝 NOMBRE:</label>
+                <input type="text" id="session-name" placeholder="Ej: Piernas Intenso">
+            </div>
+
+            <div class="form-group">
+                <label>🎯 GRUPO MUSCULAR:</label>
+                <select id="muscle-group">
+                    <option value="">-- Seleccionar --</option>
+                    <option value="pecho">💪 Pecho</option>
+                    <option value="espalda">🔥 Espalda</option>
+                    <option value="hombros">⭐ Hombros</option>
+                    <option value="piernas">🦵 Piernas</option>
+                    <option value="brazos">💥 Brazos</option>
+                    <option value="core">⚡ Core</option>
+                </select>
+            </div>
+
+            <div id="exercise-pool" class="exercise-pool"></div>
+
+            <h3>✅ EJERCICIOS SELECCIONADOS:</h3>
+            <div id="selected-exercises" class="selected-exercises">
+                <p class="empty-state">Selecciona ejercicios arriba o crea uno propio</p>
+            </div>
+
+            <h3>⭐ CREAR EJERCICIO PROPIO:</h3>
+            <div class="custom-exercise-form">
+                <div class="form-group">
+                    <label>📝 NOMBRE DEL EJERCICIO:</label>
+                    <input type="text" id="custom-exercise-name" placeholder="Ej: Sentadilla Sissy">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📊 SERIES:</label>
+                        <input type="text" id="custom-exercise-sets" placeholder="3x12">
+                    </div>
+                    <div class="form-group">
+                        <label>⏱️ DESCANSO (s):</label>
+                        <input type="number" id="custom-exercise-rest" placeholder="60" value="60">
+                    </div>
+                </div>
+                <button id="add-custom-exercise-btn" class="btn-small">➕ AÑADIR A LA LISTA</button>
+            </div>
+
+            <button id="save-session-btn" class="btn-primary">💾 GUARDAR SESIÓN</button>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="section">
+            <div class="section-header">
+                <h2>📊 ESTADÍSTICAS</h2>
+                <button id="export-data-btn" class="btn-icon" title="Exportar datos">
+                    💾
+                </button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="total-workouts">0</div>
+                    <div class="stat-label">Entrenamientos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value" id="current-streak">0</div>
+                    <div class="stat-label">Racha (días)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚖️</div>
+                    <div class="stat-value" id="current-weight">--</div>
+                    <div class="stat-label">Peso actual</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💪</div>
+                    <div class="stat-value" id="total-volume">0</div>
+                    <div class="stat-label">Volumen total</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>⚖️ PESO CORPORAL (kg):</label>
+                <div class="input-with-btn">
+                    <input type="number" id="body-weight" placeholder="75" step="0.1">
+                    <button id="save-weight-btn" class="btn-small">GUARDAR</button>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>📈 PROGRESO DE PESO CORPORAL:</h3>
+                <canvas id="weight-chart"></canvas>
+            </div>
+
+            <h3>📊 PROGRESO POR EJERCICIO:</h3>
+            <div class="form-group">
+                <label>🎯 SELECCIONAR EJERCICIO:</label>
+                <select id="exercise-select">
+                    <option value="">-- Seleccionar --</option>
+                </select>
+            </div>
+
+            <div class="chart-container" id="exercise-chart-container" style="display: none;">
+                <canvas id="exercise-chart"></canvas>
+            </div>
+
+            <div id="exercise-progress" class="exercise-progress"></div>
+
+            <div id="add-weight-form" class="form-group" style="display: none;">
+                <label>💪 REGISTRAR PESO (kg):</label>
+                <div class="input-with-btn">
+                    <input type="number" id="weight-input" placeholder="80" step="0.5">
+                    <button id="add-weight-btn" class="btn-small">AÑADIR</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section id="calendar" class="section">
+            <div class="section-header">
+                <h2>📅 CALENDARIO</h2>
+            </div>
+            
+            <div class="calendar-controls">
+                <button id="prev-month" class="btn-icon">◀</button>
+                <h3 id="current-month">Enero 2024</h3>
+                <button id="next-month" class="btn-icon">▶</button>
+            </div>
+
+            <div id="calendar-grid" class="calendar-grid"></div>
+
+            <div class="calendar-legend">
+                <div class="legend-item">
+                    <span class="legend-color workout-day"></span>
+                    <span>Día entrenado</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color rest-day"></span>
+                    <span>Día de descanso</span>
+                </div>
+            </div>
+
+            <div id="calendar-workouts" class="calendar-workouts">
+                <h3>Entrenamientos del mes:</h3>
+                <div id="monthly-workouts-list"></div>
+            </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section id="timer" class="section">
+            <div class="section-header">
+                <h2>⏱️ CRONÓMETRO DE DESCANSO</h2>
+            </div>
+            
+            <div class="timer-display">
+                <div id="timer-value">00:00</div>
+            </div>
+
+            <div class="timer-presets">
+                <button class="preset-btn" data-seconds="60">60s</button>
+                <button class="preset-btn" data-seconds="90">90s</button>
+                <button class="preset-btn" data-seconds="120">120s</button>
+                <button class="preset-btn" data-seconds="180">180s</button>
+            </div>
+
+            <div class="timer-custom">
+                <label>⚙️ PERSONALIZADO:</label>
+                <div class="input-with-btn">
+                    <input type="number" id="custom-seconds" placeholder="Segundos" min="1">
+                    <button id="set-custom-timer" class="btn-small">SET</button>
+                </div>
+            </div>
+
+            <div class="timer-controls">
+                <button id="start-timer" class="btn-primary">▶️ START</button>
+                <button id="pause-timer" class="btn-secondary">⏸️ PAUSE</button>
+                <button id="reset-timer" class="btn-secondary">🔄 RESET</button>
+            </div>
+        </section>
+
+        <!-- Session Detail Modal -->
+        <div id="session-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">SESIÓN</h2>
+                    <button class="modal-close">×</button>
+                </div>
+                <div id="modal-exercises" class="modal-exercises"></div>
+                <button id="start-session-btn" class="btn-primary">🎮 INICIAR ENTRENAMIENTO</button>
+            </div>
+        </div>
+
+        <!-- Active Session Modal -->
+        <div id="active-session-modal" class="modal">
+            <div class="modal-content modal-fullscreen">
+                <div class="modal-header">
+                    <h2 id="active-session-title">ENTRENANDO</h2>
+                    <button class="active-modal-close">×</button>
+                </div>
+                
+                <div class="active-session-content">
+                    <div id="active-exercise-display" class="active-exercise"></div>
+                    
+                    <!-- Auto Timer -->
+                    <div class="auto-timer" id="auto-timer">
+                        <div class="auto-timer-display">
+                            <div id="auto-timer-value">01:30</div>
+                        </div>
+                        <div class="auto-timer-controls">
+                            <button id="auto-pause-timer" class="btn-timer-small">⏸️</button>
+                            <button id="auto-skip-timer" class="btn-timer-small">⏭️</button>
+                        </div>
+                    </div>
+
+                    <div class="session-navigation">
+                        <button id="prev-exercise" class="btn-nav">◀ ANTERIOR</button>
+                        <button id="next-exercise" class="btn-nav">SIGUIENTE ▶</button>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button id="finish-session-btn" class="btn-primary btn-finish">✅ COMPLETAR SESIÓN</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Modal -->
+        <div id="achievements-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🏆 LOGROS</h2>
+                    <button class="achievements-modal-close">×</button>
+                </div>
+                <div id="achievements-list" class="achievements-list"></div>
+            </div>
+        </div>
+
+        <!-- Import Modal -->
+        <div id="import-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📥 IMPORTAR DATOS</h2>
+                    <button class="import-modal-close">×</button>
+                </div>
+                <div class="import-content">
+                    <p>Pega aquí el contenido del archivo JSON exportado:</p>
+                    <textarea id="import-textarea" placeholder='{"sessions": [...], "progress": {...}}'></textarea>
+                    <button id="import-data-btn" class="btn-primary">📥 IMPORTAR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
